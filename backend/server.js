@@ -3,7 +3,9 @@ import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
 import jwt from "jsonwebtoken";
+
 import User from "./models/User.js";
+import Post from "./models/Post.js";
 
 dotenv.config();
 
@@ -19,24 +21,8 @@ mongoose
     console.log("MongoDB Connected Successfully");
   })
   .catch((error) => {
-    console.log("MongoDB Error:", error.message);
+    console.log("MongoDB Connection Error:", error.message);
   });
-
-// Post Schema
-const postSchema = new mongoose.Schema(
-  {
-    title: { type: String, required: true },
-    category: String,
-    author: String,
-    date: String,
-    image: String,
-    description: String,
-    content: String,
-  },
-  { timestamps: true }
-);
-
-const Post = mongoose.model("Post", postSchema);
 
 // JWT Authentication Middleware
 const authenticateToken = (req, res, next) => {
@@ -74,7 +60,14 @@ app.post("/api/auth/signup", async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
-    if (!name || !email || !password) {
+    if (
+      typeof name !== "string" ||
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !name.trim() ||
+      !email.trim() ||
+      !password
+    ) {
       return res.status(400).json({
         message: "All fields are required",
       });
@@ -99,7 +92,7 @@ app.post("/api/auth/signup", async (req, res) => {
     }
 
     const user = new User({
-      name,
+      name: name.trim(),
       email: normalizedEmail,
       password,
     });
@@ -115,7 +108,13 @@ app.post("/api/auth/signup", async (req, res) => {
       },
     });
   } catch (error) {
-    res.status(500).json({
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "Email already registered",
+      });
+    }
+
+    res.status(400).json({
       message: error.message,
     });
   }
@@ -126,7 +125,12 @@ app.post("/api/auth/login", async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    if (!email || !password) {
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !email.trim() ||
+      !password
+    ) {
       return res.status(400).json({
         message: "Email and password are required",
       });
@@ -189,7 +193,7 @@ app.get("/api/auth/profile", authenticateToken, async (req, res) => {
   }
 });
 
-// GET ALL POSTS (PUBLIC)
+// GET ALL POSTS
 app.get("/api/posts", async (req, res) => {
   try {
     const posts = await Post.find().sort({ createdAt: -1 });
@@ -201,9 +205,15 @@ app.get("/api/posts", async (req, res) => {
   }
 });
 
-// GET SINGLE POST (PUBLIC)
+// GET SINGLE POST
 app.get("/api/posts/:id", async (req, res) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({
+        message: "Invalid post ID",
+      });
+    }
+
     const post = await Post.findById(req.params.id);
 
     if (!post) {
@@ -214,18 +224,32 @@ app.get("/api/posts/:id", async (req, res) => {
 
     res.json(post);
   } catch (error) {
-    res.status(400).json({
+    res.status(500).json({
       message: error.message,
     });
   }
 });
 
-// CREATE POST (PROTECTED)
+// CREATE POST
 app.post("/api/posts", authenticateToken, async (req, res) => {
   try {
+    const {
+      title,
+      category,
+      date,
+      image,
+      description,
+      content,
+    } = req.body;
+
     const post = new Post({
-      ...req.body,
-      author: req.body.author || "Blog User",
+      title,
+      category,
+      author: req.user.name || "Blog User",
+      date,
+      image,
+      description,
+      content,
     });
 
     const savedPost = await post.save();
@@ -238,13 +262,39 @@ app.post("/api/posts", authenticateToken, async (req, res) => {
   }
 });
 
-// UPDATE POST (PROTECTED)
+// UPDATE POST
 app.put("/api/posts/:id", authenticateToken, async (req, res) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({
+        message: "Invalid post ID",
+      });
+    }
+
+    const allowedFields = [
+      "title",
+      "category",
+      "date",
+      "image",
+      "description",
+      "content",
+    ];
+
+    const updates = {};
+
+    for (const field of allowedFields) {
+      if (req.body[field] !== undefined) {
+        updates[field] = req.body[field];
+      }
+    }
+
     const updatedPost = await Post.findByIdAndUpdate(
       req.params.id,
-      req.body,
-      { new: true, runValidators: true }
+      updates,
+      {
+        new: true,
+        runValidators: true,
+      }
     );
 
     if (!updatedPost) {
@@ -261,9 +311,15 @@ app.put("/api/posts/:id", authenticateToken, async (req, res) => {
   }
 });
 
-// DELETE POST (PROTECTED)
+// DELETE POST
 app.delete("/api/posts/:id", authenticateToken, async (req, res) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({
+        message: "Invalid post ID",
+      });
+    }
+
     const deletedPost = await Post.findByIdAndDelete(req.params.id);
 
     if (!deletedPost) {

@@ -1,136 +1,47 @@
-BlogSpace – Blog Management System with Authentication
+BlogSpace – Database to API Integration
 
-About the Project
+Project Overview
 
-BlogSpace is a web-based blog management application. Users can explore articles and, after logging in, create, edit, and delete their own articles.
-
-The project uses React for the frontend, Node.js and Express.js for the backend, and MongoDB for database management. JWT authentication is used to protect user accounts and blog operations.
-
-Features
-
-- User Registration (Signup)
-- User Login and Logout
-- Secure password hashing
-- JWT-based authentication
-- View and explore articles
-- Search and filter articles
-- Create new articles
-- Edit existing articles
-- Delete articles
-- Protected routes for authenticated users
-- Responsive user interface
+BlogSpace is a blog application that connects a React frontend with an Express.js backend and MongoDB database. It allows users to register, log in, and manage articles.
 
 Technologies Used
 
-Frontend
-
 - React.js
-- JavaScript
-- HTML
-- CSS
-- React Router
-
-Backend
-
 - Node.js
 - Express.js
 - MongoDB
 - Mongoose
-- bcryptjs
-- JSON Web Token (JWT)
+- JavaScript
+- JWT Authentication
+- bcrypt.js
+
+Features
+
+- User Registration and Login
+- Secure Password Hashing
+- JWT Authentication
+- Create Articles
+- View Articles
+- Update Articles
+- Delete Articles
+- MongoDB Database Integration
+- API Validation
 
 Project Structure
 
 blog-ui/
-│
 ├── backend/
 │   ├── models/
-│   │   └── User.js
+│   │   ├── User.js
+│   │   └── Post.js
 │   ├── server.js
 │   ├── package.json
-│   └── .env
-│
-├── src/
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-│
+│   └── .gitignore
 ├── screenshots/
-│   ├── homepage.png
-│   ├── signup.png
-│   ├── login.png
-│   ├── dashboard.png
-│   ├── create-article.png
-│   ├── edit-article.png
-│   └── authentication.png
-│
+├── src/
+├── public/
 ├── package.json
 └── README.md
-
-Installation and Setup
-
-1. Clone the Repository
-
-git clone YOUR_GITHUB_REPOSITORY_URL
-
-2. Open the Project
-
-cd blog-ui
-
-3. Install Frontend Dependencies
-
-npm install
-
-4. Install Backend Dependencies
-
-cd backend
-npm install
-
-5. Configure Environment Variables
-
-Create a ".env" file inside the "backend" folder.
-
-Add the following:
-
-MONGO_URI=your_mongodb_connection_string
-PORT=5001
-JWT_SECRET=your_private_secret_key
-
-Use your own MongoDB connection string and a private JWT secret. Do not upload your ".env" file to GitHub.
-
-6. Start the Backend
-
-Inside the backend folder, run:
-
-npm run dev
-
-7. Start the Frontend
-
-Open another terminal in the project root folder and run:
-
-npm run dev
-
-Open the local URL displayed in the terminal.
-
-API Endpoints
-
-Authentication
-
-Method| Endpoint| Description
-POST| "/api/auth/signup"| Register a new user
-POST| "/api/auth/login"| Login user
-GET| "/api/auth/profile"| Get logged-in user profile
-
-Blog Operations
-
-Method| Endpoint| Description
-GET| "/api/posts"| Get all articles
-GET| "/api/posts/:id"| Get a single article
-POST| "/api/posts"| Create an article
-PUT| "/api/posts/:id"| Update an article
-DELETE| "/api/posts/:id"| Delete an article
-
-Note: Creating, updating, and deleting articles require a valid authentication token.
 
 Screenshots
 
@@ -154,25 +65,50 @@ Screenshots
 
 !["Authentication"](screenshots/Testing.png)
 
+Updated Article
+
+!["Updated Article"](screenshots/updatedarticle.png)
+
+Backend
+
+!["Backend"](screenshots/backend.png)
+
+How to Run the Project
+
+1. Clone the repository
+
+git clone YOUR_GITHUB_REPOSITORY_URL
+
+2. Install frontend dependencies
+
+npm install
+
+3. Install backend dependencies
+
+cd backend
+npm install
+
+4. Configure environment variables
+
+Create a ".env" file inside the backend folder:
+
+PORT=5001
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+
+5. Start the backend
+
+cd backend
+npm run dev
+
+6. Start the frontend in another terminal
+
+npm run dev
+
 What I Learned
 
-- Building a full-stack web application.
-- Connecting React frontend with Express backend.
-- Creating REST APIs.
-- Working with MongoDB and Mongoose.
-- Implementing user registration and login.
-- Hashing passwords using bcryptjs.
-- Implementing JWT authentication.
-- Protecting API routes.
-- Performing CRUD operations.
-- Testing APIs and debugging errors.
-- Managing project code using Git and GitHub.
+Through this project, I learned how to connect a React frontend with an Express.js API and MongoDB database. I learned to create database models using Mongoose, implement user registration and login, hash passwords using bcrypt, and secure API routes using JWT authentication. I also learned how to perform CRUD operations such as creating, reading, updating, and deleting articles. This project improved my understanding of backend development, database integration, API testing, and full-stack application development.
 
-Conclusion
+Author
 
-Through this project, I gained practical experience in full-stack web development, database connectivity, REST API development, and user authentication. This project helped me understand how frontend and backend applications work together.
-
----
-
-Project: BlogSpace – Blog Management System with Authentication
-Developed by: Khairunnisa Athani
+Khairunnisa Athani
