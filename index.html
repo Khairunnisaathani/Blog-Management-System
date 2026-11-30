@@ -1,13 +1,406 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>blog-ui</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BlogSpace | Share Your Ideas</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f5f6ff;
+      color: #211d45;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .navbar {
+      min-height: 75px;
+      padding: 15px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      box-shadow: 0 3px 15px rgba(30, 27, 75, 0.08);
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 800;
+      color: #211d45;
+    }
+
+    .logo span {
+      color: #7c3aed;
+    }
+
+    .navbar nav {
+      display: flex;
+      gap: 25px;
+      font-weight: 600;
+    }
+
+    .navbar nav a:hover {
+      color: #7c3aed;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(135deg, #e9e7ff, #f8f7ff, #e8f0ff);
+    }
+
+    .eyebrow {
+      color: #7c3aed;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      line-height: 1.2;
+      margin: 18px 0;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: #7c3aed;
+    }
+
+    .hero p {
+      color: #64748b;
+      font-size: 17px;
+      margin-bottom: 30px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      padding: 14px 30px;
+      background: linear-gradient(135deg, #6366f1, #9333ea);
+      color: white;
+      border-radius: 30px;
+      font-weight: 700;
+      box-shadow: 0 7px 18px rgba(99, 102, 241, 0.25);
+      transition: 0.3s;
+    }
+
+    .hero-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(99, 102, 241, 0.35);
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 65px 25px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .section-heading h2 {
+      font-size: 32px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 16px 20px;
+      border: 1px solid #e0def5;
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 20px;
+      background: white;
+    }
+
+    .search-input:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.12);
+    }
+
+    .categories {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .category {
+      padding: 10px 18px;
+      border: 1px solid #e0def5;
+      background: white;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .category.active,
+    .category:hover {
+      background: #7c3aed;
+      color: white;
+      border-color: #7c3aed;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .blog-card {
+      background: white;
+      border-radius: 17px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(30, 27, 75, 0.06);
+      transition: 0.3s;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(30, 27, 75, 0.13);
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 23px;
+    }
+
+    .tag {
+      display: inline-block;
+      color: #6d28d9;
+      background: #f0eaff;
+      padding: 6px 13px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .card-content h3 {
+      margin: 12px 0;
+      font-size: 20px;
+    }
+
+    .card-content p {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid #eeeafd;
+    }
+
+    .read-more {
+      color: #7c3aed;
+      font-weight: bold;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.3s;
+    }
+
+    .blog-form {
+      background: white;
+      padding: 30px;
+      margin: 25px 0;
+      border-radius: 18px;
+      box-shadow: 0 8px 28px rgba(30, 27, 75, 0.08);
+    }
+
+    .blog-form input,
+    .blog-form textarea {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: 1px solid #e0def5;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .blog-form input:focus,
+    .blog-form textarea:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+    }
+
+    .blog-form button,
+    .blog-card button,
+    .section-heading button {
+      border: none;
+      border-radius: 9px;
+      padding: 11px 18px;
+      margin: 5px;
+      font-weight: 700;
+    }
+
+    .blog-form button[type="submit"],
+    .section-heading button {
+      background: linear-gradient(135deg, #6366f1, #9333ea);
+      color: white;
+    }
+
+    .blog-form button[type="button"] {
+      background: #eef0f7;
+      color: #374151;
+    }
+
+    .blog-card button {
+      background: #eef0ff;
+      color: #5145cd;
+    }
+
+    .blog-card button:hover,
+    .blog-form button:hover,
+    .section-heading button:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .article-container {
+      max-width: 850px;
+      margin: 35px auto 50px;
+      padding: 45px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 8px 28px rgba(30, 27, 75, 0.06);
+    }
+
+    .article-image {
+      width: 100%;
+      max-height: 450px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin: 15px 0;
+    }
+
+    .article-meta {
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    .article-description {
+      font-size: 19px;
+      font-weight: bold;
+      margin: 25px 0;
+    }
+
+    .article-content {
+      color: #475569;
+      font-size: 17px;
+      line-height: 2;
+      white-space: pre-wrap;
+    }
+
+    .back-link {
+      display: block;
+      color: #7c3aed;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+
+    .message,
+    .error {
+      text-align: center;
+      padding: 40px 10px;
+    }
+
+    .error {
+      color: #dc2626;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #211d45, #373078);
+      color: white;
+      text-align: center;
+      padding: 45px 20px;
+    }
+
+    footer h3 {
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      color: #cbd5e1;
+      margin: 5px 0;
+    }
+
+    @media (max-width: 850px) {
+      .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 550px) {
+      .navbar {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .navbar nav {
+        gap: 15px;
+      }
+
+      .hero {
+        padding: 70px 18px;
+      }
+
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        padding: 45px 18px;
+      }
+
+      .article-container {
+        padding: 25px 18px;
+        margin: 20px 12px;
+      }
+
+      .blog-form {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="module" src="/src/main.jsx"></script>
+</body>
 </html>

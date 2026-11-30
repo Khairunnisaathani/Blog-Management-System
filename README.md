@@ -1,252 +1,178 @@
-🌐 BlogSpace – Responsive Blog UI
+BlogSpace – Blog Management System with Authentication
 
-A modern, responsive blog website built using React.js, designed to help users explore articles, search for content, filter posts by category, and read individual blog articles.
+About the Project
 
----
+BlogSpace is a web-based blog management application. Users can explore articles and, after logging in, create, edit, and delete their own articles.
 
-📌 1. Project Overview
+The project uses React for the frontend, Node.js and Express.js for the backend, and MongoDB for database management. JWT authentication is used to protect user accounts and blog operations.
 
-BlogSpace is a frontend web development project created as part of the SDM Technology Internship – Week 4 Mini Project.
+Features
 
-The application displays blog articles using mock JSON data. Users can browse articles, search by title or description, filter posts by category, and navigate to individual article detail pages.
+- User Registration (Signup)
+- User Login and Logout
+- Secure password hashing
+- JWT-based authentication
+- View and explore articles
+- Search and filter articles
+- Create new articles
+- Edit existing articles
+- Delete articles
+- Protected routes for authenticated users
+- Responsive user interface
 
-The project focuses on React components, API data fetching, routing, responsive design, and user-friendly interfaces.
+Technologies Used
 
-🎯 2. Project Objectives
+Frontend
 
-- Build a responsive blog user interface.
-- Create blog listing and detail pages.
-- Display data from a local JSON file.
-- Implement search functionality.
-- Add category-based filtering.
-- Handle loading and error states.
-- Provide smooth navigation between pages.
-- Create a user-friendly experience on different screen sizes.
+- React.js
+- JavaScript
+- HTML
+- CSS
+- React Router
 
-✨ 3. Features
+Backend
 
-🏠 Homepage
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- bcryptjs
+- JSON Web Token (JWT)
 
-- Modern and attractive homepage.
-- Navigation bar and introduction section.
-- Explore Articles button.
-
-📰 Blog Listing
-
-- Displays six sample blog articles.
-- Article images, titles, descriptions, categories and authors.
-- Card-based layout.
-
-🔍 Search Functionality
-
-- Search articles by title.
-- Search articles by description.
-- Display matching search results.
-
-🗂️ Category Filtering
-
-Filter articles using these categories:
-
-- Web Development
-- Programming
-- Artificial Intelligence
-- Technology
-
-📖 Blog Detail Page
-
-- Individual page for each article.
-- Article title and image.
-- Author and publication date.
-- Complete article content.
-- Back to Articles navigation.
-
-⚡ Loading and Error Handling
-
-- Loading message while fetching data.
-- Error message if data fetching fails.
-- Empty results message when no articles match.
-
-📱 Responsive Design
-
-- Desktop-friendly layout.
-- Tablet-friendly layout.
-- Mobile-friendly layout.
-
-🔗 Navigation
-
-- React Router DOM.
-- Dynamic blog detail routes.
-- Page Not Found handling.
-
----
-
-🛠️ 4. Technologies Used
-
-Technology| Purpose
-React.js| Building the user interface
-JavaScript| Application functionality
-HTML5| Website structure
-CSS3| Styling and responsive design
-React Router DOM| Page navigation
-Fetch API| Fetching JSON data
-JSON| Mock blog data
-Vite| Development environment
-
----
-
-📸 5. Project Output Screenshots
-
-1. Homepage
-
-"BlogSpace Homepage" (screenshots/homepage.png)
-
-2. Blog Listing
-
-"Blog Listing" (screenshots/blog-list.png)
-
-3. Artificial Intelligence
-
-"AI Articles" (screenshots/AI.png)
-
-4. Programming
-
-"Programming Articles" (screenshots/programming.png)
-
-5. Responsive Design
-
-"Responsive Design" (screenshots/responsive-design.png)
-
-6. Technology
-
-"Technology Articles" (screenshots/Technology.png)
-
-7. Web Development
-
-"Web Development Articles" (screenshots/webdevelopment.png)
-
----
-
-📁 6. Project Folder Structure
+Project Structure
 
 blog-ui/
 │
-├── public/
-│   └── blogs.json
-│
-├── screenshots/
-│   ├── homepage.png
-│   ├── blog-list.png
-│   ├── AI.png
-│   ├── Programming.png
-│   ├── responsive-design.png
-│   ├── Technology.png
-│   └── webdevelopment.png
+├── backend/
+│   ├── models/
+│   │   └── User.js
+│   ├── server.js
+│   ├── package.json
+│   └── .env
 │
 ├── src/
 │   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
+│   ├── main.jsx
+│   └── index.css
 │
-├── index.html
+├── screenshots/
+│   ├── homepage.png
+│   ├── signup.png
+│   ├── login.png
+│   ├── dashboard.png
+│   ├── create-article.png
+│   ├── edit-article.png
+│   └── authentication.png
+│
 ├── package.json
-├── package-lock.json
 └── README.md
 
----
+Installation and Setup
 
-🚀 7. Installation and Setup
-
-Follow these steps to run BlogSpace on your computer.
-
-Step 1: Clone the Repository
+1. Clone the Repository
 
 git clone YOUR_GITHUB_REPOSITORY_URL
 
-Step 2: Open the Project Folder
+2. Open the Project
 
 cd blog-ui
 
-Step 3: Install Dependencies
+3. Install Frontend Dependencies
 
 npm install
 
-Step 4: Start the Development Server
+4. Install Backend Dependencies
+
+cd backend
+npm install
+
+5. Configure Environment Variables
+
+Create a ".env" file inside the "backend" folder.
+
+Add the following:
+
+MONGO_URI=your_mongodb_connection_string
+PORT=5001
+JWT_SECRET=your_private_secret_key
+
+Use your own MongoDB connection string and a private JWT secret. Do not upload your ".env" file to GitHub.
+
+6. Start the Backend
+
+Inside the backend folder, run:
 
 npm run dev
 
-Step 5: Open the Website
+7. Start the Frontend
 
-Open the local URL displayed in your terminal.
+Open another terminal in the project root folder and run:
 
-Usually:
+npm run dev
 
-http://localhost:5173/
+Open the local URL displayed in the terminal.
 
----
+API Endpoints
 
-🧪 8. Testing
+Authentication
 
-The following functionalities should be tested:
+Method| Endpoint| Description
+POST| "/api/auth/signup"| Register a new user
+POST| "/api/auth/login"| Login user
+GET| "/api/auth/profile"| Get logged-in user profile
 
-- Verify that all six blog articles are displayed.
-- Search articles using keywords.
-- Filter articles using category buttons.
-- Open individual blog detail pages.
-- Navigate back to the homepage.
-- Check loading and error messages.
-- Test an invalid blog URL.
-- Check the layout on desktop and mobile screens.
+Blog Operations
 
----
+Method| Endpoint| Description
+GET| "/api/posts"| Get all articles
+GET| "/api/posts/:id"| Get a single article
+POST| "/api/posts"| Create an article
+PUT| "/api/posts/:id"| Update an article
+DELETE| "/api/posts/:id"| Delete an article
 
-📚 9. What I Learned
+Note: Creating, updating, and deleting articles require a valid authentication token.
 
-Through this project, I gained practical experience in frontend development using React.js.
+Screenshots
 
-I learned how to:
+1. Homepage
 
-- Create reusable React components.
-- Fetch and display JSON data using the Fetch API.
-- Implement search and category filtering.
-- Navigate between pages using React Router DOM.
-- Create individual blog detail pages.
-- Handle loading, error and empty states.
-- Design responsive layouts using CSS.
+!["Homepage"](screenshots/homepage.png)
 
-This project improved my understanding of React and helped me develop practical web development skills.
+2. Signup Page
 
----
+!["Signup"](screenshots/signup.png)
 
-👩‍💻 10. About the Developer
+3. Login Page
 
-Khairunnisa Ladkhan Athani
+!["Login"](screenshots/login.png)
 
-Computer Science and Engineering Student
+4. Create Article
 
-Interested in Software Development, Web Development and Artificial Intelligence.
+!["Create Article"](screenshots/Article.png)
 
-GitHub: https://github.com/Khairunnisaathani
+5. Authentication
 
-LinkedIn: https://www.linkedin.com/in/khairunnisa-athani-963186444/
+!["Authentication"](screenshots/Testing.png)
 
----
+What I Learned
 
-🎓 11. Internship Project
+- Building a full-stack web application.
+- Connecting React frontend with Express backend.
+- Creating REST APIs.
+- Working with MongoDB and Mongoose.
+- Implementing user registration and login.
+- Hashing passwords using bcryptjs.
+- Implementing JWT authentication.
+- Protecting API routes.
+- Performing CRUD operations.
+- Testing APIs and debugging errors.
+- Managing project code using Git and GitHub.
 
-Organization: SDM Technology
+Conclusion
 
-Program: Technology Internship
-
-Task: Week 4 – Mini Project
-
-Project Title: Blog UI
-
----
-
-⭐ Acknowledgement
-
-This project was developed as part of my SDM Technology Internship. It provided an opportunity to practise React.js, frontend development, JSON data handling, routing and responsive web design.
-
-Thank you for visiting BlogSpace!
+Through this project, I gained practical experience in full-stack web development, database connectivity, REST API development, and user authentication. This project helped me understand how frontend and backend applications work together.
 
 ---
+
+Project: BlogSpace – Blog Management System with Authentication
+Developed by: Khairunnisa Athani
