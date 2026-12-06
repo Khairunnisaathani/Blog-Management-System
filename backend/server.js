@@ -14,7 +14,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// MongoDB Connection
+// =====================================
+// MONGODB CONNECTION
+// =====================================
+
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
@@ -24,7 +27,10 @@ mongoose
     console.log("MongoDB Connection Error:", error.message);
   });
 
-// JWT Authentication Middleware
+// =====================================
+// JWT AUTHENTICATION MIDDLEWARE
+// =====================================
+
 const authenticateToken = (req, res, next) => {
   const authHeader = req.headers.authorization;
 
@@ -50,12 +56,18 @@ const authenticateToken = (req, res, next) => {
   }
 };
 
+// =====================================
 // HOME ROUTE
+// =====================================
+
 app.get("/", (req, res) => {
   res.send("Blog API is running!");
 });
 
+// =====================================
 // SIGNUP API
+// =====================================
+
 app.post("/api/auth/signup", async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -120,7 +132,10 @@ app.post("/api/auth/signup", async (req, res) => {
   }
 });
 
+// =====================================
 // LOGIN API
+// =====================================
+
 app.post("/api/auth/login", async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -174,7 +189,10 @@ app.post("/api/auth/login", async (req, res) => {
   }
 });
 
-// PROTECTED PROFILE API
+// =====================================
+// PROFILE API
+// =====================================
+
 app.get("/api/auth/profile", authenticateToken, async (req, res) => {
   try {
     const user = await User.findById(req.user.userId).select("-password");
@@ -193,19 +211,91 @@ app.get("/api/auth/profile", authenticateToken, async (req, res) => {
   }
 });
 
+// =====================================
 // GET ALL POSTS
+// SERVER-SIDE SEARCH, FILTER & PAGINATION
+// =====================================
+
 app.get("/api/posts", async (req, res) => {
   try {
-    const posts = await Post.find().sort({ createdAt: -1 });
-    res.json(posts);
+    const search = String(req.query.search || "").trim();
+    const category = String(req.query.category || "").trim();
+
+    const page = Math.max(1, parseInt(req.query.page) || 1);
+
+    const limit = Math.min(
+      100,
+      Math.max(1, parseInt(req.query.limit) || 5)
+    );
+
+    // Build MongoDB filter
+    const filter = {};
+
+    // SEARCH ACROSS MULTIPLE FIELDS
+    if (search.length > 0) {
+      const escapedSearch = search.replace(
+        /[.*+?^${}()|[\]\\]/g,
+        "\\$&"
+      );
+
+      const searchRegex = new RegExp(escapedSearch, "i");
+
+      filter.$or = [
+        { title: searchRegex },
+        { category: searchRegex },
+        { author: searchRegex },
+        { description: searchRegex },
+        { content: searchRegex },
+      ];
+    }
+
+    // CATEGORY FILTER
+    if (category.length > 0) {
+      filter.category = category;
+    }
+
+    // COUNT MATCHING POSTS
+    const totalPosts = await Post.countDocuments(filter);
+
+    // CALCULATE PAGINATION
+    const totalPages = Math.ceil(totalPosts / limit);
+
+    const skip = (page - 1) * limit;
+
+    // FETCH MATCHING POSTS
+    const posts = await Post.find(filter)
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit);
+
+    // DEBUGGING OUTPUT
+    console.log("Search Query:", search);
+    console.log("Category:", category);
+    console.log("Matching Posts:", totalPosts);
+
+    // SEND RESPONSE
+    res.status(200).json({
+      posts,
+      currentPage: page,
+      totalPages,
+      totalPosts,
+      postsPerPage: limit,
+    });
+
   } catch (error) {
+    console.error("GET POSTS ERROR:", error);
+
     res.status(500).json({
-      message: error.message,
+      message: "Failed to fetch articles",
+      error: error.message,
     });
   }
 });
 
+// =====================================
 // GET SINGLE POST
+// =====================================
+
 app.get("/api/posts/:id", async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
@@ -223,6 +313,7 @@ app.get("/api/posts/:id", async (req, res) => {
     }
 
     res.json(post);
+
   } catch (error) {
     res.status(500).json({
       message: error.message,
@@ -230,7 +321,10 @@ app.get("/api/posts/:id", async (req, res) => {
   }
 });
 
+// =====================================
 // CREATE POST
+// =====================================
+
 app.post("/api/posts", authenticateToken, async (req, res) => {
   try {
     const {
@@ -242,10 +336,18 @@ app.post("/api/posts", authenticateToken, async (req, res) => {
       content,
     } = req.body;
 
+    const user = await User.findById(req.user.userId);
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
     const post = new Post({
       title,
       category,
-      author: req.user.name || "Blog User",
+      author: user.name,
       date,
       image,
       description,
@@ -255,6 +357,7 @@ app.post("/api/posts", authenticateToken, async (req, res) => {
     const savedPost = await post.save();
 
     res.status(201).json(savedPost);
+
   } catch (error) {
     res.status(400).json({
       message: error.message,
@@ -262,7 +365,10 @@ app.post("/api/posts", authenticateToken, async (req, res) => {
   }
 });
 
+// =====================================
 // UPDATE POST
+// =====================================
+
 app.put("/api/posts/:id", authenticateToken, async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
@@ -304,6 +410,7 @@ app.put("/api/posts/:id", authenticateToken, async (req, res) => {
     }
 
     res.json(updatedPost);
+
   } catch (error) {
     res.status(400).json({
       message: error.message,
@@ -311,7 +418,10 @@ app.put("/api/posts/:id", authenticateToken, async (req, res) => {
   }
 });
 
+// =====================================
 // DELETE POST
+// =====================================
+
 app.delete("/api/posts/:id", authenticateToken, async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
@@ -331,6 +441,7 @@ app.delete("/api/posts/:id", authenticateToken, async (req, res) => {
     res.json({
       message: "Post deleted successfully",
     });
+
   } catch (error) {
     res.status(500).json({
       message: error.message,
@@ -338,7 +449,10 @@ app.delete("/api/posts/:id", authenticateToken, async (req, res) => {
   }
 });
 
+// =====================================
 // START SERVER
+// =====================================
+
 const PORT = process.env.PORT || 5001;
 
 app.listen(PORT, () => {

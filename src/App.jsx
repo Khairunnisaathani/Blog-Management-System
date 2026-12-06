@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from "react";
+
 import {
   BrowserRouter,
   Routes,
@@ -7,39 +8,13 @@ import {
   useParams,
   useNavigate,
 } from "react-router-dom";
+
 import "./index.css";
 
 const API_URL = "http://localhost:5001/api/posts";
 const AUTH_URL = "http://localhost:5001/api/auth";
 
-function useBlogs() {
-  const [blogs, setBlogs] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  const loadBlogs = async () => {
-    try {
-      setLoading(true);
-
-      const response = await fetch(API_URL);
-      if (!response.ok) throw new Error("Unable to load blogs");
-
-      const data = await response.json();
-      setBlogs(data);
-      setError("");
-    } catch {
-      setError("Unable to load articles. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    loadBlogs();
-  }, []);
-
-  return { blogs, loading, error, loadBlogs };
-}
+// ================= NAVBAR =================
 
 function Navbar({ user, onLogout }) {
   return (
@@ -68,6 +43,8 @@ function Navbar({ user, onLogout }) {
   );
 }
 
+// ================= FOOTER =================
+
 function Footer() {
   return (
     <footer id="about">
@@ -77,6 +54,8 @@ function Footer() {
     </footer>
   );
 }
+
+// ================= AUTHENTICATION =================
 
 function AuthForm({ type, onLogin }) {
   const isSignup = type === "signup";
@@ -91,6 +70,7 @@ function AuthForm({ type, onLogin }) {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+
     setError("");
     setLoading(true);
 
@@ -113,7 +93,9 @@ function AuthForm({ type, onLogin }) {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Authentication failed");
+        throw new Error(
+          data.message || "Authentication failed"
+        );
       }
 
       if (isSignup) {
@@ -121,7 +103,11 @@ function AuthForm({ type, onLogin }) {
         navigate("/login");
       } else {
         localStorage.setItem("token", data.token);
-        localStorage.setItem("user", JSON.stringify(data.user));
+        localStorage.setItem(
+          "user",
+          JSON.stringify(data.user)
+        );
+
         onLogin(data.user);
         navigate("/");
       }
@@ -135,7 +121,9 @@ function AuthForm({ type, onLogin }) {
   return (
     <main className="container">
       <form className="blog-form" onSubmit={handleSubmit}>
-        <h2>{isSignup ? "Create Account" : "Login to BlogSpace"}</h2>
+        <h2>
+          {isSignup ? "Create Account" : "Login to BlogSpace"}
+        </h2>
 
         {isSignup && (
           <input
@@ -175,7 +163,10 @@ function AuthForm({ type, onLogin }) {
         </button>
 
         <p>
-          {isSignup ? "Already have an account? " : "New user? "}
+          {isSignup
+            ? "Already have an account? "
+            : "New user? "}
+
           <Link to={isSignup ? "/login" : "/signup"}>
             {isSignup ? "Login" : "Create an account"}
           </Link>
@@ -185,12 +176,21 @@ function AuthForm({ type, onLogin }) {
   );
 }
 
-function BlogForm({ existingBlog, onSave, onCancel, token }) {
+// ================= BLOG FORM =================
+
+function BlogForm({
+  existingBlog,
+  onSave,
+  onCancel,
+  token,
+}) {
   const [form, setForm] = useState({
     title: existingBlog?.title || "",
     category: existingBlog?.category || "",
     author: existingBlog?.author || "",
-    date: existingBlog?.date || new Date().toISOString().slice(0, 10),
+    date:
+      existingBlog?.date ||
+      new Date().toISOString().slice(0, 10),
     image: existingBlog?.image || "",
     description: existingBlog?.description || "",
     content: existingBlog?.content || "",
@@ -200,11 +200,15 @@ function BlogForm({ existingBlog, onSave, onCancel, token }) {
   const [error, setError] = useState("");
 
   const handleChange = (event) => {
-    setForm({ ...form, [event.target.name]: event.target.value });
+    setForm({
+      ...form,
+      [event.target.name]: event.target.value,
+    });
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+
     setSaving(true);
     setError("");
 
@@ -225,7 +229,9 @@ function BlogForm({ existingBlog, onSave, onCancel, token }) {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Unable to save article");
+        throw new Error(
+          data.message || "Unable to save article"
+        );
       }
 
       await onSave();
@@ -238,28 +244,63 @@ function BlogForm({ existingBlog, onSave, onCancel, token }) {
 
   return (
     <form onSubmit={handleSubmit} className="blog-form">
-      <h2>{existingBlog ? "Edit Article" : "Create New Article"}</h2>
+      <h2>
+        {existingBlog ? "Edit Article" : "Create New Article"}
+      </h2>
 
-      <input name="title" placeholder="Title" value={form.title}
-        onChange={handleChange} required />
+      <input
+        name="title"
+        placeholder="Title"
+        value={form.title}
+        onChange={handleChange}
+        required
+      />
 
-      <input name="category" placeholder="Category" value={form.category}
-        onChange={handleChange} required />
+      <input
+        name="category"
+        placeholder="Category"
+        value={form.category}
+        onChange={handleChange}
+        required
+      />
 
-      <input name="author" placeholder="Author" value={form.author}
-        onChange={handleChange} required />
+      <input
+        name="author"
+        placeholder="Author"
+        value={form.author}
+        onChange={handleChange}
+        required
+      />
 
-      <input name="date" type="date" value={form.date}
-        onChange={handleChange} />
+      <input
+        name="date"
+        type="date"
+        value={form.date}
+        onChange={handleChange}
+      />
 
-      <input name="image" placeholder="Image URL" value={form.image}
-        onChange={handleChange} />
+      <input
+        name="image"
+        placeholder="Image URL"
+        value={form.image}
+        onChange={handleChange}
+      />
 
-      <textarea name="description" placeholder="Short description"
-        value={form.description} onChange={handleChange} required />
+      <textarea
+        name="description"
+        placeholder="Short description"
+        value={form.description}
+        onChange={handleChange}
+        required
+      />
 
-      <textarea name="content" placeholder="Full article content"
-        value={form.content} onChange={handleChange} required />
+      <textarea
+        name="content"
+        placeholder="Full article content"
+        value={form.content}
+        onChange={handleChange}
+        required
+      />
 
       {error && <p className="error">{error}</p>}
 
@@ -267,39 +308,114 @@ function BlogForm({ existingBlog, onSave, onCancel, token }) {
         {saving ? "Saving..." : "Save Article"}
       </button>
 
-      <button type="button" onClick={onCancel}>Cancel</button>
+      <button type="button" onClick={onCancel}>
+        Cancel
+      </button>
     </form>
   );
 }
 
+// ================= HOME PAGE =================
+
 function Home({ user, token }) {
-  const { blogs, loading, error, loadBlogs } = useBlogs();
+  const [blogs, setBlogs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("All");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+
+  const [category, setCategory] = useState("");
+
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [totalPosts, setTotalPosts] = useState(0);
+
+  const [refresh, setRefresh] = useState(0);
+
   const [showForm, setShowForm] = useState(false);
   const [editingBlog, setEditingBlog] = useState(null);
 
   const navigate = useNavigate();
 
-  const categories = [
-    "All",
-    ...new Set(blogs.map((blog) => blog.category).filter(Boolean)),
-  ];
+  // ================= SEARCH DEBOUNCE =================
 
-  const filteredBlogs = blogs.filter((blog) => {
-    const matchesSearch =
-      (blog.title || "").toLowerCase().includes(search.toLowerCase()) ||
-      (blog.description || "").toLowerCase().includes(search.toLowerCase());
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      console.log("Debounced Search:", search);
 
-    const matchesCategory =
-      category === "All" || blog.category === category;
+      setDebouncedSearch(search.trim());
+      setPage(1);
+    }, 400);
 
-    return matchesSearch && matchesCategory;
-  });
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  // ================= FETCH BLOGS =================
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const loadBlogs = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const params = new URLSearchParams();
+
+        params.set("search", debouncedSearch.trim());
+        params.set("category", category.trim());
+        params.set("page", String(page));
+        params.set("limit", "5");
+
+        const requestURL = `${API_URL}?${params.toString()}`;
+
+        console.log("SEARCH REQUEST:", requestURL);
+        console.log("Search keyword:", debouncedSearch);
+
+        const response = await fetch(requestURL, {
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error("Unable to load articles");
+        }
+
+        const data = await response.json();
+
+        console.log("API RESPONSE:", data);
+
+        setBlogs(
+          Array.isArray(data.posts) ? data.posts : []
+        );
+
+        setTotalPages(data.totalPages || 1);
+        setTotalPosts(data.totalPosts || 0);
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          console.error("FETCH ERROR:", err);
+          setError(err.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadBlogs();
+
+    return () => controller.abort();
+  }, [debouncedSearch, category, page, refresh]);
+
+  // ================= DELETE BLOG =================
 
   const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this article?")) {
+    if (
+      !window.confirm(
+        "Are you sure you want to delete this article?"
+      )
+    ) {
       return;
     }
 
@@ -314,20 +430,28 @@ function Home({ user, token }) {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Unable to delete article");
+        throw new Error(
+          data.message || "Unable to delete article"
+        );
       }
 
-      await loadBlogs();
+      setRefresh((value) => value + 1);
     } catch (err) {
       alert(err.message);
     }
   };
 
+  // ================= SAVE BLOG =================
+
   const handleSave = async () => {
     setShowForm(false);
     setEditingBlog(null);
-    await loadBlogs();
+    setPage(1);
+
+    setRefresh((value) => value + 1);
   };
+
+  // ================= OPEN FORM =================
 
   const openForm = () => {
     if (!user) {
@@ -339,25 +463,41 @@ function Home({ user, token }) {
     setShowForm(true);
   };
 
+  // ================= HOME UI =================
+
   return (
     <>
       <section className="hero">
         <p className="eyebrow">WELCOME TO BLOGSPACE</p>
-        <h1>Ideas worth <span>sharing.</span></h1>
-        <p>Discover stories, learn something new and explore technology.</p>
-        <a href="#blogs" className="hero-button">Explore Articles</a>
+
+        <h1>
+          Ideas worth <span>sharing.</span>
+        </h1>
+
+        <p>
+          Discover stories, learn something new and explore
+          technology.
+        </p>
+
+        <a href="#blogs" className="hero-button">
+          Explore Articles
+        </a>
       </section>
 
       <main className="container" id="blogs">
+
         <div className="section-heading">
           <div>
             <p className="eyebrow">OUR LATEST STORIES</p>
             <h2>Explore Articles</h2>
           </div>
-          <span>{blogs.length} Articles</span>
+
+          <span>{totalPosts} Articles</span>
         </div>
 
-        <button onClick={openForm}>+ Create New Article</button>
+        <button onClick={openForm}>
+          + Create New Article
+        </button>
 
         {(showForm || editingBlog) && (
           <BlogForm
@@ -371,65 +511,117 @@ function Home({ user, token }) {
           />
         )}
 
+        {/* SEARCH INPUT */}
+
         <input
           className="search-input"
           type="search"
-          placeholder="Search articles..."
+          placeholder="Search articles by title, category, author..."
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => {
+            console.log("Typed Search:", e.target.value);
+            setSearch(e.target.value);
+          }}
         />
 
+        {/* CATEGORY FILTER */}
+
         <div className="categories">
-          {categories.map((item) => (
-            <button
-              key={item}
-              className={category === item ? "category active" : "category"}
-              onClick={() => setCategory(item)}
-            >
-              {item}
-            </button>
-          ))}
+          <button
+            className={
+              category === ""
+                ? "category active"
+                : "category"
+            }
+            onClick={() => {
+              setCategory("");
+              setPage(1);
+            }}
+          >
+            All
+          </button>
+
+          <input
+            type="text"
+            placeholder="Filter by category..."
+            value={category}
+            onChange={(e) => {
+              setCategory(e.target.value);
+              setPage(1);
+            }}
+          />
         </div>
 
-        {loading && <p className="message">Loading articles...</p>}
-        {error && <p className="error">{error}</p>}
+        {/* LOADING */}
+
+        {loading && (
+          <p className="message">Loading articles...</p>
+        )}
+
+        {/* ERROR */}
+
+        {error && (
+          <p className="error">{error}</p>
+        )}
+
+        {/* BLOG CARDS */}
 
         {!loading && !error && (
           <div className="blog-grid">
-            {filteredBlogs.map((blog) => (
-              <article className="blog-card" key={blog._id}>
+            {blogs.map((blog) => (
+              <article
+                className="blog-card"
+                key={blog._id}
+              >
                 <Link to={`/blog/${blog._id}`}>
                   {blog.image && (
-                    <img src={blog.image} alt={blog.title} />
+                    <img
+                      src={blog.image}
+                      alt={blog.title}
+                    />
                   )}
                 </Link>
 
                 <div className="card-content">
-                  <span className="tag">{blog.category}</span>
+                  <span className="tag">
+                    {blog.category}
+                  </span>
 
                   <h3>
-                    <Link to={`/blog/${blog._id}`}>{blog.title}</Link>
+                    <Link to={`/blog/${blog._id}`}>
+                      {blog.title}
+                    </Link>
                   </h3>
 
                   <p>{blog.description}</p>
 
                   <div className="card-bottom">
                     <span>{blog.author}</span>
-                    <Link to={`/blog/${blog._id}`} className="read-more">
+
+                    <Link
+                      to={`/blog/${blog._id}`}
+                      className="read-more"
+                    >
                       Read More →
                     </Link>
                   </div>
 
                   {user && (
                     <>
-                      <button onClick={() => {
-                        setShowForm(false);
-                        setEditingBlog(blog);
-                      }}>
+                      <button
+                        onClick={() => {
+                          setShowForm(false);
+                          setEditingBlog(blog);
+                        }}
+                      >
                         Edit
                       </button>
 
-                      <button onClick={() => handleDelete(blog._id)}>
+                      <button
+                        onClick={() =>
+                          handleDelete(blog._id)
+                        }
+                      >
                         Delete
                       </button>
                     </>
@@ -440,53 +632,160 @@ function Home({ user, token }) {
           </div>
         )}
 
-        {!loading && !error && filteredBlogs.length === 0 && (
-          <p className="message">No articles found.</p>
+        {/* NO RESULTS */}
+
+        {!loading && !error && blogs.length === 0 && (
+          <p className="message">
+            No articles found.
+          </p>
         )}
+
+        {/* PAGINATION */}
+
+        {!loading && !error && totalPages > 1 && (
+          <div className="pagination">
+            <button
+              disabled={page === 1}
+              onClick={() =>
+                setPage((current) => current - 1)
+              }
+            >
+              Previous
+            </button>
+
+            {Array.from(
+              { length: totalPages },
+              (_, index) => index + 1
+            ).map((pageNumber) => (
+              <button
+                key={pageNumber}
+                className={
+                  page === pageNumber ? "active" : ""
+                }
+                onClick={() => setPage(pageNumber)}
+              >
+                {pageNumber}
+              </button>
+            ))}
+
+            <button
+              disabled={page === totalPages}
+              onClick={() =>
+                setPage((current) => current + 1)
+              }
+            >
+              Next
+            </button>
+          </div>
+        )}
+
       </main>
     </>
   );
 }
 
+// ================= BLOG DETAILS =================
+
 function BlogDetails() {
   const { id } = useParams();
-  const { blogs, loading, error } = useBlogs();
 
-  if (loading) return <p className="message">Loading article...</p>;
-  if (error) return <p className="error">{error}</p>;
+  const [blog, setBlog] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const blog = blogs.find((item) => item._id === id);
+  useEffect(() => {
+    const controller = new AbortController();
 
-  if (!blog) {
+    const loadBlog = async () => {
+      try {
+        const response = await fetch(`${API_URL}/${id}`, {
+          signal: controller.signal,
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            data.message || "Article not found"
+          );
+        }
+
+        setBlog(data);
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          setError(err.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadBlog();
+
+    return () => controller.abort();
+  }, [id]);
+
+  if (loading) {
+    return (
+      <p className="message">Loading article...</p>
+    );
+  }
+
+  if (error || !blog) {
     return (
       <main className="container not-found">
         <h2>Article Not Found</h2>
-        <Link to="/" className="back-button">Back to Home</Link>
+
+        <Link to="/" className="back-button">
+          Back to Home
+        </Link>
       </main>
     );
   }
 
   return (
     <main className="article-container">
-      <Link to="/" className="back-link">← Back to Articles</Link>
+      <Link to="/" className="back-link">
+        ← Back to Articles
+      </Link>
+
       <span className="tag">{blog.category}</span>
+
       <h1>{blog.title}</h1>
-      <p className="article-meta">By {blog.author} · {blog.date}</p>
+
+      <p className="article-meta">
+        By {blog.author} · {blog.date}
+      </p>
 
       {blog.image && (
-        <img className="article-image" src={blog.image} alt={blog.title} />
+        <img
+          className="article-image"
+          src={blog.image}
+          alt={blog.title}
+        />
       )}
 
-      <p className="article-description">{blog.description}</p>
-      <div className="article-content">{blog.content}</div>
+      <p className="article-description">
+        {blog.description}
+      </p>
+
+      <div className="article-content">
+        {blog.content}
+      </div>
     </main>
   );
 }
 
+// ================= MAIN APP =================
+
 function App() {
   const [user, setUser] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("user")) || null;
+      return (
+        JSON.parse(localStorage.getItem("user")) || null
+      );
     } catch {
       return null;
     }
@@ -504,31 +803,53 @@ function App() {
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+
     setUser(null);
     setToken("");
   };
 
   return (
     <BrowserRouter>
-      <Navbar user={user} onLogout={handleLogout} />
+      <Navbar
+        user={user}
+        onLogout={handleLogout}
+      />
 
       <Routes>
         <Route
           path="/"
-          element={<Home user={user} token={token} />}
+          element={
+            <Home
+              user={user}
+              token={token}
+            />
+          }
         />
 
         <Route
           path="/login"
-          element={<AuthForm type="login" onLogin={handleLogin} />}
+          element={
+            <AuthForm
+              type="login"
+              onLogin={handleLogin}
+            />
+          }
         />
 
         <Route
           path="/signup"
-          element={<AuthForm type="signup" onLogin={handleLogin} />}
+          element={
+            <AuthForm
+              type="signup"
+              onLogin={handleLogin}
+            />
+          }
         />
 
-        <Route path="/blog/:id" element={<BlogDetails />} />
+        <Route
+          path="/blog/:id"
+          element={<BlogDetails />}
+        />
 
         <Route
           path="*"

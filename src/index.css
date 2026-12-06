@@ -1,4 +1,8 @@
-﻿* {
+﻿/* =====================================
+   GLOBAL STYLING
+===================================== */
+
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -20,8 +24,12 @@ a {
   color: inherit;
 }
 
+/* =====================================
+   NAVBAR
+===================================== */
+
 .navbar {
-  height: 75px;
+  min-height: 75px;
   padding: 0 8%;
   display: flex;
   align-items: center;
@@ -37,7 +45,7 @@ a {
 
 .logo span,
 .hero h1 span {
-  color: #6366f1;
+  color: #1e3a8a;
 }
 
 .navbar nav {
@@ -47,17 +55,21 @@ a {
 }
 
 .navbar nav a:hover {
-  color: #6366f1;
+  color: #1e3a8a;
 }
+
+/* =====================================
+   HERO SECTION
+===================================== */
 
 .hero {
   text-align: center;
   padding: 95px 20px;
-  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  background: linear-gradient(135deg, #e8edf8, #f8fafc);
 }
 
 .eyebrow {
-  color: #6366f1;
+  color: #1e3a8a;
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 2px;
@@ -78,17 +90,22 @@ a {
 .hero-button,
 .back-button {
   display: inline-block;
-  background: #6366f1;
+  background: #1e3a8a;
   color: white;
   padding: 12px 25px;
   border-radius: 8px;
   font-weight: bold;
+  transition: 0.3s ease;
 }
 
 .hero-button:hover,
 .back-button:hover {
-  background: #4f46e5;
+  background: #172554;
 }
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
 
 .container {
   max-width: 1150px;
@@ -112,6 +129,10 @@ a {
   font-weight: bold;
 }
 
+/* =====================================
+   SEARCH BAR
+===================================== */
+
 .search-input {
   width: 100%;
   padding: 15px;
@@ -123,8 +144,12 @@ a {
 }
 
 .search-input:focus {
-  border-color: #6366f1;
+  border-color: #1e3a8a;
 }
+
+/* =====================================
+   CATEGORY FILTERS
+===================================== */
 
 .categories {
   display: flex;
@@ -137,23 +162,39 @@ a {
   padding: 9px 16px;
   border: 1px solid #dbe1ea;
   background: white;
+  color: #334155;
   border-radius: 20px;
   cursor: pointer;
   font-size: 13px;
+  transition: 0.3s ease;
 }
 
 .category.active,
 .category:hover {
-  background: #6366f1;
+  background: #1e3a8a;
   color: white;
-  border-color: #6366f1;
+  border-color: #1e3a8a;
 }
+
+.categories input {
+  padding: 10px;
+  border: 1px solid #dbe1ea;
+  border-radius: 6px;
+}
+
+/* =====================================
+   BLOG GRID
+===================================== */
 
 .blog-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 25px;
 }
+
+/* =====================================
+   BLOG CARDS
+===================================== */
 
 .blog-card {
   background: white;
@@ -181,8 +222,8 @@ a {
 
 .tag {
   display: inline-block;
-  color: #4f46e5;
-  background: #eef2ff;
+  color: #1e3a8a;
+  background: #e8edf8;
   padding: 5px 10px;
   border-radius: 5px;
   font-size: 12px;
@@ -196,7 +237,7 @@ a {
 
 .card-content h3 a:hover,
 .read-more:hover {
-  color: #6366f1;
+  color: #1e3a8a;
 }
 
 .card-content > p {
@@ -217,19 +258,13 @@ a {
 }
 
 .read-more {
-  color: #6366f1;
+  color: #1e3a8a;
   font-weight: bold;
 }
 
-.message,
-.error {
-  text-align: center;
-  padding: 40px 10px;
-}
-
-.error {
-  color: #dc2626;
-}
+/* =====================================
+   ARTICLE DETAILS
+===================================== */
 
 .article-container {
   max-width: 850px;
@@ -239,7 +274,7 @@ a {
 
 .back-link {
   display: block;
-  color: #6366f1;
+  color: #1e3a8a;
   font-weight: bold;
   margin-bottom: 30px;
 }
@@ -274,6 +309,136 @@ a {
   line-height: 2;
 }
 
+/* =====================================
+   BLOG FORM
+===================================== */
+
+.blog-form {
+  background: white;
+  padding: 25px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.blog-form input,
+.blog-form textarea,
+.blog-form select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #dbe1ea;
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+}
+
+.blog-form input:focus,
+.blog-form textarea:focus,
+.blog-form select:focus {
+  outline: none;
+  border-color: #1e3a8a;
+}
+
+/* =====================================
+   ALL BUTTONS - NAVY BLUE THEME
+===================================== */
+
+button {
+  background-color: #1e3a8a;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+/* Create Article */
+
+.container > button {
+  background-color: #1e3a8a;
+  padding: 11px 20px;
+}
+
+/* Save and Cancel */
+
+.blog-form button {
+  background-color: #1e3a8a;
+  padding: 11px 20px;
+  margin-right: 8px;
+}
+
+/* Edit and Delete */
+
+.blog-card button {
+  background-color: #1e3a8a;
+  padding: 8px 15px;
+  margin-right: 8px;
+}
+
+/* Pagination */
+
+.pagination button {
+  background-color: #1e3a8a;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+}
+
+/* Active Pagination */
+
+.pagination button.active {
+  background-color: #172554;
+  color: white;
+}
+
+/* Button Hover */
+
+button:hover:not(:disabled) {
+  background-color: #172554;
+}
+
+/* Disabled Buttons */
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   PAGINATION
+===================================== */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 35px 0;
+  flex-wrap: wrap;
+}
+
+/* =====================================
+   MESSAGES AND ERRORS
+===================================== */
+
+.message,
+.error {
+  text-align: center;
+  padding: 40px 10px;
+}
+
+.error {
+  color: #dc2626;
+}
+
+/* =====================================
+   NOT FOUND PAGE
+===================================== */
+
 .not-found {
   text-align: center;
   min-height: 400px;
@@ -282,6 +447,10 @@ a {
 .not-found h2 {
   margin-bottom: 20px;
 }
+
+/* =====================================
+   FOOTER
+===================================== */
 
 footer {
   background: #172033;
@@ -301,19 +470,31 @@ footer p {
   font-size: 14px;
 }
 
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
 @media (max-width: 850px) {
   .blog-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .navbar {
+    padding: 0 5%;
   }
 }
 
 @media (max-width: 550px) {
   .navbar {
     padding: 0 5%;
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 75px;
   }
 
   .navbar nav {
     gap: 15px;
+    padding: 10px 0;
   }
 
   .hero {
@@ -331,4 +512,34 @@ footer p {
   .container {
     padding: 45px 18px;
   }
+
+  .article-container {
+    padding: 40px 18px 60px;
+  }
+
+  .pagination {
+    gap: 6px;
+  }
+
+  .pagination button {
+    padding: 8px 12px;
+  }
+}
+/* Fix Edit and Delete Button Text */
+
+.blog-card button {
+  background-color: #1E3A8A !important;
+  color: #FFFFFF !important;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.blog-card button:hover {
+  background-color: #172554 !important;
+  color: #FFFFFF !important;
 }
