@@ -102,11 +102,11 @@ Signup Page
 
 Login Page
 
-!["Login"](screenshots/login.png)
+!["Login"](screenshots/login page.png)
 
 Article Page
 
-!["Article"](screenshots/article.png)
+!["Article"](screenshots/articles.png)
 
 Project Objective
 
